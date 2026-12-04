@@ -3,39 +3,64 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore fictional GlobalTrust checking and savings accounts using sample USD balances.">
 <title>GlobalTrust | Fictional Banking Experience</title>
 <style>
-:root{font:16px/1.6 system-ui,sans-serif;color:#261a2c;background:#fcf8f4;--plum:#351c40;--copper:#f5bf89;--line:#e5d8dc}
-*{box-sizing:border-box}body{margin:0}a{color:inherit;text-underline-offset:.25em}a:focus-visible,summary:focus-visible{outline:3px solid #ba6e36;outline-offset:5px}
-.wrap{width:min(1120px,calc(100% - 40px));margin:auto}.notice{text-align:center;background:#eedecf;padding:10px 18px;font-weight:660}
-header .wrap,footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:20px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:700 1.35rem Georgia,serif}.mark{display:grid;place-items:center;width:42px;height:42px;background:var(--plum);color:var(--copper);border-radius:12px}
-nav{display:flex;gap:20px;flex-wrap:wrap}nav a{text-decoration:none;font-weight:650}nav a:hover{text-decoration:underline}
-.hero{color:#fff8ef;background:radial-gradient(ellipse at 100% 0,#78496c,transparent 60%),var(--plum)}
-.hero .wrap{display:grid;grid-template-columns:1.5fr 1fr;gap:44px;align-items:center;padding-block:clamp(46px,9vw,110px)}
-h1,h2,h3,p{margin:0}h1{font:500 clamp(2.7rem,7vw,5.4rem)/1 Georgia,serif;letter-spacing:-.047em}h2{font:500 clamp(1.8rem,4vw,2.7rem)/1.15 Georgia,serif}p{margin-block:12px}
-.hero p{max-width:44ch;color:#f5e1ee}.button{display:inline-block;margin-top:10px;border-radius:8px;padding:10px 17px;background:var(--copper);color:#351c40;font-weight:750;text-decoration:none}
-.balance{border:1px solid #a77b9c;border-radius:20px;padding:25px;background:#492953}.balance strong{display:block;font-size:clamp(2rem,5vw,3.4rem);line-height:1.2}.balance dl{margin-bottom:0}.balance dl div{display:flex;justify-content:space-between;border-top:1px solid #987295;padding-block:8px;gap:8px}.balance dd{margin:0}
-section.wrap{padding-block:44px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}article{background:#fff;border:1px solid var(--line);border-radius:13px;padding:20px}article p{color:#56495b}summary{cursor:pointer;font-weight:700;color:#59345f}
-footer{background:#ecdfea}footer p{margin:0}
-@media(max-width:680px){.hero .wrap,.cards{grid-template-columns:1fr}.hero .wrap{gap:24px}nav{gap:12px}}
+:root{font:16px/1.55 system-ui,sans-serif;color:#291f2e;background:#fbf8f4;--plum:#311a3b;--purple:#60426b;--copper:#eeb984;--ink:#291f2e;--quiet:#665969;--line:#e7dce1}
+*{box-sizing:border-box}body{margin:0}a{color:inherit;text-underline-offset:.25em}a:focus-visible,summary:focus-visible{outline:3px solid #aa5d2c;outline-offset:5px}
+.wrap{width:min(1180px,calc(100% - 48px));margin-inline:auto}
+.notice{background:#eee0d4;color:#392438;padding:9px 0;text-align:center;font-size:.9rem;font-weight:650}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.header-row,.footer-row{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding-block:18px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font:700 1.45rem/1 Georgia,serif;letter-spacing:-.025em}
+.mark{display:grid;place-items:center;width:42px;height:42px;background:var(--plum);color:var(--copper);border-radius:10px;font-size:1.05rem;letter-spacing:-.05em}
+nav{display:flex;align-items:center;gap:clamp(12px,3vw,28px);flex-wrap:wrap}nav a{font-size:.94rem;text-decoration:none;font-weight:650}nav a:hover{text-decoration:underline}
+.hero{color:#fff9f2;background:radial-gradient(ellipse at 92% 0,#694872,transparent 62%),var(--plum)}
+.hero-layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(285px,1fr);gap:clamp(24px,6vw,90px);align-items:center;padding-block:clamp(52px,8vw,106px)}
+h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-.045em}h1{font-size:clamp(2.8rem,6.2vw,5.2rem);line-height:1.01;text-wrap:balance}h2{font-size:clamp(2rem,4vw,3rem);line-height:1.14}p{margin-block:10px}
+.hero-copy p{max-width:43ch;color:#eadde9;font-size:1.1rem;margin-top:18px}.button{display:inline-block;text-align:center;border-radius:8px;padding:11px 17px;background:var(--copper);color:var(--plum);font-weight:750;text-decoration:none;margin-top:14px}.button:hover{background:#ffd6ab}
+.balance{background:#fffaf6;color:var(--ink);border:1px solid #f6e7dc;border-radius:18px;box-shadow:0 20px 44px #180c222e;overflow:hidden;padding:26px}
+.balance .label{font-size:.9rem;color:var(--quiet);font-weight:650;margin:0 0 6px}.balance strong{display:block;font-size:clamp(2.1rem,5vw,3.25rem);line-height:1.12;letter-spacing:-.055em;font-variant-numeric:tabular-nums}
+.balance dl{margin:21px 0 0}.balance dl div{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding-block:10px}.balance dd{margin:0;font-variant-numeric:tabular-nums;font-weight:650}.currency{color:var(--quiet);font-size:.8rem;letter-spacing:.07em;vertical-align:middle}
+.account-section{padding-block:clamp(38px,7vw,72px)}.section-heading{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:end;margin-bottom:22px}.section-heading p{color:var(--quiet);margin:0;max-width:44ch}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{background:#fff;border:1px solid var(--line);border-top:3px solid #ab735c;border-radius:13px;padding:22px;display:flex;flex-direction:column}.card p{color:var(--quiet)}.card details{margin-top:auto;padding-top:10px}.card summary{cursor:pointer;font-weight:700;color:var(--purple);width:fit-content}.card details p{padding:10px 0 0;margin:0}
+.about{border-top:1px solid var(--line);padding-block:34px}.about h2{font-size:clamp(1.6rem,3vw,2.2rem)}.about p{color:var(--quiet);max-width:65ch}
+footer{background:#f0e7ed;color:var(--plum)}footer .brand{font-size:1.15rem}.footer-row>a:last-child{font-weight:650}
+@media(max-width:740px){.hero-layout,.cards{grid-template-columns:1fr}.hero-layout{gap:26px}.balance{max-width:480px}.wrap{width:calc(100% - 32px)}}
 </style>
 </head>
 <body id="top">
-<div class="notice">GlobalTrust is fictional. All accounts and funds shown are virtual.</div>
-<header><div class="wrap"><a class="brand" href="#top"><span class="mark" aria-hidden="true">GT</span>GlobalTrust</a><nav aria-label="Main navigation"><a href="#accounts">Explore accounts</a><a href="#about">About this experience</a></nav></div></header>
+<div class="notice"><div class="wrap">GlobalTrust is fictional. All accounts and funds shown are virtual.</div></div>
+<header><div class="wrap header-row">
+  <a class="brand" href="#top"><span class="mark" aria-hidden="true">GT</span>GlobalTrust</a>
+  <nav aria-label="Main navigation"><a href="#accounts">Sample accounts</a><a href="#about">About GlobalTrust</a></nav>
+</div></header>
 <main>
-<section class="hero"><div class="wrap">
-<div><h1>Everyday banking.<br>A little more clarity.</h1><p>Explore how checking, savings, and account activity fit together using sample balances in USD.</p><a class="button" href="#accounts">Explore sample accounts</a></div>
-<aside class="balance" aria-label="Sample account overview"><p>Sample balance · USD</p><strong>$12,480.25</strong><dl><div><dt>Everyday Checking</dt><dd>$2,480.25</dd></div><div><dt>Reserve Savings</dt><dd>$10,000.00</dd></div></dl></aside>
-</div></section>
-<section class="wrap" id="accounts"><h2>Explore your sample accounts</h2><div class="cards">
-<article><h3>Everyday Checking</h3><p>See how routine purchases and deposits appear in account activity.</p><details><summary>View example activity</summary><p>Payroll deposit +$1,750.00<br>Groceries −$78.42</p></details></article>
-<article><h3>Reserve Savings</h3><p>Keep a separate balance for planned expenses and savings goals.</p><details><summary>View example activity</summary><p>Monthly savings contribution +$250.00</p></details></article>
-<article><h3>Account alerts</h3><p>See how a notice can help someone follow activity on an account.</p><details><summary>View example alert</summary><p>Your monthly savings contribution was recorded.</p></details></article>
-</div></section>
-<section class="wrap" id="about"><h2>About this experience</h2><p>GlobalTrust is an interactive banking prop. Explore the sample accounts without signing in or entering personal information.</p></section>
+  <section class="hero"><div class="wrap hero-layout">
+    <div class="hero-copy">
+      <h1>See the bigger picture of your money.</h1>
+      <p>Explore how checking, savings, and account activity work together with sample balances in USD.</p>
+      <a class="button" href="#accounts">Explore sample accounts</a>
+    </div>
+    <aside class="balance" aria-label="Sample account overview">
+      <p class="label">Combined sample balance</p>
+      <strong>$12,480.25 <span class="currency">USD</span></strong>
+      <dl>
+        <div><dt>Everyday Checking</dt><dd>$2,480.25</dd></div>
+        <div><dt>Reserve Savings</dt><dd>$10,000.00</dd></div>
+      </dl>
+    </aside>
+  </div></section>
+  <section class="wrap account-section" id="accounts">
+    <div class="section-heading"><h2>Explore the accounts</h2><p>Open an example to see how purchases, deposits, and alerts appear.</p></div>
+    <div class="cards">
+      <article class="card"><h3>Everyday Checking</h3><p>Follow money coming in and going out, from paychecks to everyday purchases.</p><details><summary>View checking activity</summary><p>Payroll deposit +$1,750.00<br>Groceries −$78.42</p></details></article>
+      <article class="card"><h3>Reserve Savings</h3><p>Keep money for a future expense separate from everyday spending.</p><details><summary>View savings activity</summary><p>Monthly savings contribution +$250.00</p></details></article>
+      <article class="card"><h3>Account alerts</h3><p>See what a notification looks like when there’s activity on an account.</p><details><summary>View an example alert</summary><p>Your monthly savings contribution was recorded.</p></details></article>
+    </div>
+  </section>
+  <section class="wrap about" id="about"><h2>About GlobalTrust</h2><p>Explore the sample accounts right here. There’s no sign-in or personal information to enter.</p></section>
 </main>
-<footer><div class="wrap"><p>GlobalTrust</p><a href="#top">Back to top</a></div></footer>
+<footer><div class="wrap footer-row"><a class="brand" href="#top">GlobalTrust</a><a href="#top">Back to top</a></div></footer>
 </body>
 </html>
