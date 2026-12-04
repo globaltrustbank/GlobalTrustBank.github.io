@@ -32,15 +32,31 @@ footer{background:#f0e7ed;color:var(--plum)}footer .brand{font-size:1.15rem}.foo
 .product-nav a{padding-block:4px}
 .hero-secondary{display:inline-block;color:#fff9f2;font-weight:650;margin:14px 0 0 14px}
 @media(max-width:550px){.header-row{gap:10px}.utility{gap:10px}.product-nav{font-size:.9rem}.hero-secondary{margin-left:10px}}
+.skip{position:absolute;top:6px;left:12px;background:white;border-radius:5px;padding:8px 12px;transform:translateY(-150%);z-index:1}.skip:focus{transform:none}
+.site-header .notice{background:#f0e4d9;color:#4c3547;border-bottom:1px solid #e5d3c5}
+.site-header .header-row{padding-block:18px}.brand img{display:block;flex:none;border-radius:11px}.brand small{display:block;font:700 .64rem/1.25 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin-top:5px}
+.site-header .utility .join{border:1px solid #d4c2d0;border-radius:8px;padding:8px 13px}.site-header .utility .sign-in{padding:9px 16px}.site-header .utility a:hover{color:var(--purple)}.site-header .utility .sign-in:hover{background:#573460;color:#fff;text-decoration:none}
+.nav-band{border-top:1px solid #ebdfe7;background:#fff}.site-header .product-nav{border:0;gap:0 clamp(13px,3vw,31px);padding-block:1px}.product-nav a{padding-block:9px;border-bottom:2px solid transparent}.product-nav a:hover{border-color:#a36c79;text-decoration:none}
+.site-footer{background:#311a3b;color:#fbf1f8}.footer-grid{display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;gap:26px;padding-block:36px}.footer-grid nav{display:grid;align-content:start;justify-items:start;gap:8px}.footer-grid nav h2{font:700 .9rem/1.4 system-ui,sans-serif;letter-spacing:0;margin:0 0 5px}.footer-grid nav a,.footer-base a{color:#e9d9e7}.footer-grid nav a{font-weight:500}.footer-base{border-top:1px solid #664b6b;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding-block:16px}.footer-base .back-top{border:1px solid #a284a4;border-radius:7px;padding:5px 11px;text-decoration:none;font-weight:650}.footer-base .back-top:hover{background:#54305d}.site-footer a:focus-visible{outline-color:#eeb984}
+@media(max-width:730px){.footer-grid{grid-template-columns:1fr 1fr}.footer-identity{grid-column:1/-1}.site-header .header-row{padding-block:12px}}
+@media(max-width:420px){.site-header .utility a{font-size:.85rem}.site-header .product-nav a{padding-block:6px}.footer-grid{gap:20px}}
 </style>
 </head>
 <body id="top">
 
-<header><div class="notice"><div class="wrap">GlobalTrust is fictional. All accounts and funds shown are virtual.</div></div><div class="wrap header-row">
-  <a class="brand" href="#top"><span class="mark" aria-hidden="true">GT</span>GlobalTrust</a>
-  <nav class="utility" aria-label="Account access"><a href="./help.html">Help Center</a><a href="./signup.html">Sign up</a><a class="sign-in" href="./login.html">Log in</a></nav>
-</div><nav class="wrap product-nav" aria-label="Banking products"><a href="./checking.html">Checking</a><a href="./savings.html">Savings &amp; CDs</a><a href="./credit-cards.html">Credit cards</a><a href="./home-loans.html">Home loans</a><a href="./auto.html">Auto loans</a><a href="./business.html">Business</a><a href="./travel.html">Travel</a><a href="./investing.html">Investing</a></nav></header>
-<main>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header">
+  <div class="notice"><div class="wrap">GlobalTrust is fictional. All accounts and funds shown are virtual.</div></div>
+  <div class="wrap header-row">
+    <a class="brand" href="./"><img src="./globaltrust-mark.svg" alt="" width="48" height="48"><span>GlobalTrust<small>Financial Bank</small></span></a>
+    <nav class="utility" aria-label="Account access"><a href="./help.html">Help Center</a><a class="join" href="./signup.html">Sign up</a><a class="sign-in" href="./login.html">Log in</a></nav>
+  </div>
+  <div class="nav-band"><nav class="wrap product-nav" aria-label="Banking products">
+    <a href="./checking.html">Checking</a><a href="./savings.html">Savings &amp; CDs</a><a href="./credit-cards.html">Credit cards</a><a href="./home-loans.html">Home loans</a>
+    <a href="./auto.html">Auto loans</a><a href="./business.html">Business</a><a href="./travel.html">Travel</a><a href="./investing.html">Investing</a>
+  </nav></div>
+</header>
+<main id="content">
   <section class="hero"><div class="wrap hero-layout">
     <div class="hero-copy">
       <h1>See the bigger picture of your money.</h1>
@@ -66,6 +82,16 @@ footer{background:#f0e7ed;color:var(--plum)}footer .brand{font-size:1.15rem}.foo
   </section>
   <section class="wrap about" id="about"><h2>About GlobalTrust</h2><p>Explore checking and savings, review activity, or create a profile to try Online Banking.</p></section>
 </main>
-<footer><div class="wrap footer-row"><a class="brand" href="#top">GlobalTrust</a><a href="#top">Back to top</a></div></footer>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-identity"><a class="brand" href="./"><img src="./globaltrust-mark.svg" alt="" width="42" height="42"><span>GlobalTrust<small>Financial Bank</small></span></a></div>
+      <nav aria-label="Personal banking"><h2>Personal banking</h2><a href="./checking.html">Checking</a><a href="./savings.html">Savings &amp; CDs</a><a href="./credit-cards.html">Credit cards</a><a href="./home-loans.html">Home loans</a><a href="./auto.html">Auto loans</a></nav>
+      <nav aria-label="Account and support"><h2>Account and support</h2><a href="./login.html">Log in</a><a href="./signup.html">Sign up</a><a href="./help.html">Help Center</a><a href="./security.html">Security Center</a></nav>
+      <nav aria-label="Company information"><h2>GlobalTrust</h2><a href="#about">About GlobalTrust</a><a href="./business.html">Business banking</a><a href="./travel.html">Travel</a><a href="./investing.html">Investing</a></nav>
+    </div>
+    <div class="footer-base"><nav aria-label="Site information"><a href="./privacy.html">Privacy &amp; site use</a><a href="./site-map.html">Site map</a></nav><a class="back-top" href="#top">Back to top</a></div>
+  </div>
+</footer>
 </body>
 </html>

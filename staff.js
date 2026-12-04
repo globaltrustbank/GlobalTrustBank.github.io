@@ -1,5 +1,6 @@
 const get = id => document.getElementById(id);
 const customerPortal = document.body.dataset.portal === 'customer';
+if (customerPortal && location.hash === '#create-account') location.replace('./signup.html');
 const customerDashboard = customerPortal ? await import('./customer-dashboard.js') : null;
 const report = message => { get('notice').textContent = message; };
 const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm').catch(() => {
@@ -149,7 +150,6 @@ async function refresh() {
   get(customerPortal ? 'customer-mfa' : 'staff-mfa').hidden = true;
   get('skip-mfa').hidden = true;
   if (customerPortal) {
-    get('registration').hidden = true;
     customerDashboard.clearCustomerDashboard();
   }
   get('sign-in').hidden = Boolean(session);
@@ -248,41 +248,6 @@ if (customerPortal) {
     report('Transfer recorded.');
     await loadRecords();
   }, customerDashboard.reviewCustomerTransfer);
-  function showRegistration(open) {
-    get('registration').hidden = !open;
-    get('sign-in').hidden = open;
-    get(open ? 'login' : 'signup').reset();
-    get(open ? 'signup-name' : 'email').focus();
-    report('');
-  }
-
-  get('show-signup').addEventListener('click', () => showRegistration(true));
-  get('show-signin').addEventListener('click', () => showRegistration(false));
-  bind('signup', async () => {
-    const displayName = get('signup-name').value.trim();
-    if (!displayName) {
-      report('Enter a display name.');
-      get('signup-name').focus();
-      return;
-    }
-    const email = get('signup-email').value.trim();
-    const { session } = unwrap(await client.auth.signUp({
-      email,
-      password: get('signup-password').value,
-      options: {
-        emailRedirectTo: new URL('./customer.html', location.href).href,
-        data: { gt_customer_signup: true, gt_display_name: displayName }
-      }
-    }));
-    if (session) {
-      get('signup').reset();
-      await refresh();
-      return;
-    }
-    showRegistration(false);
-    get('email').value = email;
-    report('Check your email for a confirmation link, then return to sign in.');
-  });
 }
 bind('verify', async () => {
   const code = get('code').value;
@@ -338,7 +303,4 @@ if (!customerPortal) {
 }
 refresh().then(() => {
   if (get('notice').textContent === 'Connecting to Online Banking…') report('');
-  if (customerPortal && location.hash === '#create-account' && !get('sign-in').hidden) {
-    get('show-signup').click();
-  }
 }).catch(error => report(error.message));
