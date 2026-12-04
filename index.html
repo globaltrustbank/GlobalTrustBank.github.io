@@ -27,20 +27,25 @@ h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,serif;font-weight:500;letter-spaci
 .about{border-top:1px solid var(--line);padding-block:34px}.about h2{font-size:clamp(1.6rem,3vw,2.2rem)}.about p{color:var(--quiet);max-width:65ch}
 footer{background:#f0e7ed;color:var(--plum)}footer .brand{font-size:1.15rem}.footer-row>a:last-child{font-weight:650}
 @media(max-width:740px){.hero-layout,.cards{grid-template-columns:1fr}.hero-layout{gap:26px}.balance{max-width:480px}.wrap{width:calc(100% - 32px)}}
+.utility .sign-in{color:#fff;background:var(--plum);padding:9px 16px;border-radius:8px}
+.product-nav{border-top:1px solid var(--line);padding-block:10px;gap:6px clamp(14px,3vw,30px)}
+.product-nav a{padding-block:4px}
+.hero-secondary{display:inline-block;color:#fff9f2;font-weight:650;margin:14px 0 0 14px}
+@media(max-width:550px){.header-row{gap:10px}.utility{gap:10px}.product-nav{font-size:.9rem}.hero-secondary{margin-left:10px}}
 </style>
 </head>
 <body id="top">
 
 <header><div class="notice"><div class="wrap">GlobalTrust is fictional. All accounts and funds shown are virtual.</div></div><div class="wrap header-row">
   <a class="brand" href="#top"><span class="mark" aria-hidden="true">GT</span>GlobalTrust</a>
-  <nav aria-label="Main navigation"><a href="#accounts">Accounts</a><a href="#about">About GlobalTrust</a><a href="./login.html">Login</a><a href="./signup.html">Sign up</a></nav>
-</div></header>
+  <nav class="utility" aria-label="Account access"><a href="./help.html">Help Center</a><a href="./signup.html">Sign up</a><a class="sign-in" href="./login.html">Log in</a></nav>
+</div><nav class="wrap product-nav" aria-label="Banking products"><a href="./checking.html">Checking</a><a href="./savings.html">Savings &amp; CDs</a><a href="./credit-cards.html">Credit cards</a><a href="./home-loans.html">Home loans</a><a href="./auto.html">Auto loans</a><a href="./business.html">Business</a><a href="./travel.html">Travel</a><a href="./investing.html">Investing</a></nav></header>
 <main>
   <section class="hero"><div class="wrap hero-layout">
     <div class="hero-copy">
       <h1>See the bigger picture of your money.</h1>
       <p>Explore how checking, savings, and account activity work together with balances in USD.</p>
-      <a class="button" href="#accounts">Explore accounts</a>
+      <a class="button" href="#accounts">Explore accounts</a><a class="hero-secondary" href="./signup.html">Create a profile</a>
     </div>
     <aside class="balance" aria-label="Account overview">
       <p class="label">Combined balance</p>
