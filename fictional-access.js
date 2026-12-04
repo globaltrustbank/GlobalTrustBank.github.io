@@ -1,30 +1,38 @@
-const profiles = { avery: 'Avery Morgan', jordan: 'Jordan Reed', casey: 'Casey Parker' };
+const profiles = {
+  guest: { name: 'Guest', email: 'guest@example.test' },
+  avery: { name: 'Avery Morgan', email: 'avery.morgan@example.test' },
+  jordan: { name: 'Jordan Reed', email: 'jordan.reed@example.test' },
+  casey: { name: 'Casey Parker', email: 'casey.parker@example.test' }
+};
 const key = 'globaltrust-fictional-profile';
 const signup = document.getElementById('signup');
 const login = document.getElementById('login');
+const email = document.getElementById('access-email');
 const status = document.getElementById('access-status');
-let profile;
-try { profile = localStorage.getItem(key); } catch {}
 
 if (signup) {
+  const alias = document.getElementById('alias');
+  const updateEmail = () => {
+    email.value = Object.hasOwn(profiles, alias.value) ? profiles[alias.value].email : '';
+  };
+  alias.addEventListener('change', updateEmail);
+  updateEmail();
   signup.addEventListener('submit', event => {
     event.preventDefault();
-    const alias = document.getElementById('alias').value;
-    if (!Object.hasOwn(profiles, alias)) return;
-    try { localStorage.setItem(key, alias); }
+    if (!Object.hasOwn(profiles, alias.value) || alias.value === 'guest') return;
+    try { localStorage.setItem(key, alias.value); }
     catch { status.textContent = 'This browser could not save your profile.'; return; }
     location.assign('./login.html');
   });
 } else {
-  const select = document.getElementById('profile');
+  let saved;
+  try { saved = localStorage.getItem(key); } catch {}
+  const profile = Object.hasOwn(profiles, saved) ? profiles[saved] : profiles.guest;
   const account = document.getElementById('account');
-  if (Object.hasOwn(profiles, profile)) {
-    select.add(new Option(profiles[profile], profile, true, true));
-  }
+  email.value = profile.email;
   login.addEventListener('submit', event => {
     event.preventDefault();
-    const name = select.value === 'guest' ? 'Sample guest' : profiles[profile];
-    document.getElementById('profile-name').textContent = name + ' · Sample accounts';
+    document.getElementById('profile-name').textContent = 'Welcome, ' + profile.name;
     login.hidden = true;
     account.hidden = false;
     document.getElementById('sign-out').focus();
@@ -32,6 +40,6 @@ if (signup) {
   document.getElementById('sign-out').addEventListener('click', () => {
     account.hidden = true;
     login.hidden = false;
-    select.focus();
+    email.focus();
   });
 }
